@@ -1,28 +1,34 @@
-import Home from './pages/home/home.jsx'
-import About from './pages/about/about.jsx'
-import Contact from './pages/contact/contact.jsx'
-import Jewellery from './pages/jewellery/jewellery.jsx'
-import Navbar from './components/Navbar.jsx'
-import './App.css'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
+import Layout from './components/layout/Layout'
+import Home from './pages/Home'
+import OurStory from './pages/OurStory'
+import Jewellery from './pages/Jewellery'
+import Contact from './pages/Contact'
 
-const pages = {
-  '/': Home,
-  '/about': About,
-  '/contact': Contact,
-  '/jewellery': Jewellery,
+function AnimatedRoutes() {
+  const location = useLocation()
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Home />} />
+        <Route path="/our-story" element={<OurStory />} />
+        <Route path="/jewellery" element={<Jewellery />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </AnimatePresence>
+  )
 }
 
 function App() {
-  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
-  const CurrentPage = pages[currentPath] || Home
-
   return (
-    <div className="storefront">
-      <Navbar currentPath={currentPath} />
-      <main className="page-shell">
-        <CurrentPage />
-      </main>
-    </div>
+    <BrowserRouter>
+      <Layout>
+        <AnimatedRoutes />
+      </Layout>
+    </BrowserRouter>
   )
 }
 
